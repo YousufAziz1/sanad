@@ -15,7 +15,7 @@ Confirm(claim)  ⇒  RetrievalScore ≥ τ (0.5)  AND  Grade ∈ {Quran, Sahih} 
 - **Claim decomposition:** Kahani chhote claims me toot ti hai, har hissa alag source se judta hai. Ek hissa Quran se, dusra joda hua — verdict alag-alag.
 - **Detail guard:** Claim ka number (40 saal, 7 naujawan, 27 Ramadan) source entry se match na kare to asal waqia hone par bhi tafseel confirm nahi hoti.
 - **Citation hash-chain:** Har verdict ke saath SHA-256 citation hash + poore verdict ka receipt hash. Baad me verdict badlo to hash match nahi hoga.
-- **Calibrated abstention:** 50 labelled claims (`eval/cases.json`) — **50/50 pass, false-confirmation 0/50**. "Not found ≠ fabricated" — ye honesty hi brand hai.
+- **Calibrated abstention:** 70 labelled claims (`eval/cases.json`) — **70/70 pass, false-confirmation 0/70**. "Not found ≠ fabricated" — ye honesty hi brand hai.
 - **Adab hard rules:** Sawab/jannat guarantee, forward-par-sawab, prophet depiction — deterministic block/flag (creator "Publish Se Pehle" preflight).
 
 ## Kyun ye copy karna mushkil hai
@@ -37,7 +37,7 @@ Translation credit translator ko jata hai (en.asad = Muhammad Asad, via AlQuran 
 ## Chalao
 
 ```bash
-node tests/test.mjs     # 50 eval + invariant property + decomposition + fallback
+node tests/test.mjs     # 70 eval + invariant property + decomposition + fallback
 npx serve .             # demo UI (Roman Hindi), phir browser me kholo
 ```
 
@@ -47,7 +47,7 @@ Future AGI tracing (optional): `.env.example` dekho, `FI_API_KEY` apne console s
 
 ## Honest limitations
 
-- Corpus abhi chhota hai (~28 graded entries) — corpus miss par SANAD abstain karta hai, jhoota confirm nahi. Ye design hai, bug nahi, lekin coverage badhani padegi.
+- Corpus abhi chhota hai (40 graded entries) — corpus miss par SANAD abstain karta hai, jhoota confirm nahi. Ye design hai, bug nahi, lekin coverage badhani padegi.
 - Keyword retrieval paraphrase miss kar sakta hai; LLM sirf samjhane ke liye baad me judega, faisla hamesha deterministic checker ka rahega.
 - Grade ki aakhri tafseel ke liye mustanad ulama / Sunnah.com se verify karo. SANAD fatwa nahi deta.
 - Validation gate abhi baaki hai: asli audience se 30+ doubtful claims aur creators se paid preflight — demand sabit hue bina scale ka dawa nahi.
@@ -55,3 +55,26 @@ Future AGI tracing (optional): `.env.example` dekho, `FI_API_KEY` apne console s
 ## Paisa / future
 
 Parents ₹149/month family plan, creators ₹299/month "Publish Se Pehle" preflight. 100 creators × ₹299 + 135 parents × ₹149 ≈ ₹50,015/month. Ek engine, do hackathon: Future AGI (7 Jan, eval demo) aur Twilio Voice AI (26 Jan, Roman Hindi voice call demo).
+
+
+## Product detail (target audience: Roman Hindi parents + creators)
+
+- **Do mode:** Parent (bachon/forward se pehle check) aur Creator "Publish Se Pehle" preflight — PUBLISH/HOLD decision, blockers ki list ke saath (`preflightScript`).
+- **Onboarding:** 3-step "kaise kaam karta hai", grouped misalein (source milega / confirm nahi / mili-juli kahani), grade ka matlab parent-friendly bhasha me, FAQ.
+- **Share receipt:** WhatsApp share (`wa.me`), receipt copy, print/PDF — har verdict ke saath citation + receipt hash.
+- **Mobile pehle:** bade tap target (48px), sticky header, voice input (Web Speech, hi-IN, jahan available), clipboard paste, char count, Ctrl+Enter.
+- **Error states:** khaali/chhota/lamba input aur Urdu-Hindi script par saaf Roman Hindi rehnumai (`validateInput`); live ayat fail ho to offline summary, demo dead nahi.
+- **Privacy:** claim browser me hi check hota hai, server par nahi jata; history sirf localStorage me, ek tap me mit ti hai; analytics placeholder claim text kabhi nahi bhejta.
+- **Accessibility/SEO:** skip link, aria-live verdict, focus outline, reduced-motion, dark mode, OG/Twitter meta, canonical, JSON-LD, favicon, PWA manifest, robots + sitemap.
+
+## Screenshots
+
+| Screen | Kya dikhna chahiye | File |
+|---|---|---|
+| Home / hero | "Viral kahani sach hai kya? Source hai kya?" + trust badges + invariant | `docs/screenshots/home.png` (deploy ke baad lo) |
+| Confirm verdict | Yunus misal — SOURCE MILA, Quran 37:139-148, live ayat button | `docs/screenshots/confirm.png` |
+| Abstain verdict | Cheen misal — CONFIRM NAHI, Zaeef grade, "ab kya karo" | `docs/screenshots/abstain.png` |
+| Creator HOLD | Forward misal — HOLD + blockers list | `docs/screenshots/creator-hold.png` |
+| Mobile | 390px width, chips + check button bina scroll ke | `docs/screenshots/mobile.png` |
+
+Screenshot lene ka tareeka: live site kholo, misal chip dabao, phir screenshot lo. Koi key/secret screen par kabhi nahi aana chahiye.

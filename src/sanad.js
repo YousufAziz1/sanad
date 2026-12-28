@@ -75,7 +75,7 @@ export function scoreEntry(claimNorm, entry) {
   return { score: Math.min(1, weight / 3), matched };
 }
 
-const NUM_WORDS = { ek:1, do:2, teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10, gyarah:11, sau:100, hazaar:1000, hazar:1000 };
+const NUM_WORDS = { /* ek/do aam lafz hain, number nahi ginte */ teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10, gyarah:11, sau:100, hazaar:1000, hazar:1000 };
 export function claimNumbers(claimNorm) {
   const nums = [];
   for (const t of claimNorm.split(" ")) {
@@ -141,4 +141,49 @@ export function checkStory(text, corpus = CORPUS) {
   return { claims, receiptHash,
     confirmed: claims.filter(c => c.verdict === "confirm").length,
     abstained: claims.filter(c => c.verdict === "abstain").length };
+}
+
+// ---------- Grade samjhao (parent-friendly) ----------
+export const GRADE_INFO = {
+  Quran: { label:"Quran me hai", matlab:"Ye baat Quran ki ayat se sabit hai. Ayat number diya gaya hai, khud khol kar padh sakte ho." },
+  Sahih: { label:"Sahih hadith", matlab:"Ye riwayat Sahih al-Bukhari ya Sahih Muslim me hai — sabse mustanad hadith kitabein." },
+  Zaeef: { label:"Zaeef riwayat", matlab:"Muhaddiseen ne is riwayat ko kamzor kaha hai. Is liye SANAD isey sahih keh kar confirm nahi karta." },
+  NoSource: { label:"Source nahi mila", matlab:"Is dawe ka mustanad source SANAD ko nahi mila. Iska matlab ye nahi ke baat pakka jhooti hai — matlab sirf ye ke saboot ke baghair confirm karna galat hoga." },
+};
+
+// ---------- Creator preflight: Publish Se Pehle ----------
+export function preflightScript(text, corpus = CORPUS) {
+  const r = checkStory(text, corpus);
+  const adabFlags = r.claims.flatMap(c => c.adab);
+  const blockers = [];
+  for (const c of r.claims) if (c.verdict !== "confirm") blockers.push(`Source confirm nahi: "${c.claim.slice(0,80)}" (${c.grade})`);
+  for (const a of adabFlags) blockers.push(`Adab: ${a.msg}`);
+  const decision = blockers.length === 0 ? "PUBLISH" : "HOLD";
+  return { decision, blockers, ...r,
+    summary: decision === "PUBLISH"
+      ? "Har claim ka source mil gaya aur adab flag koi nahi. Caption me source zaroor likho."
+      : "Ruko — neeche wale hisse theek kiye baghair publish mat karo. Ya source jodo, ya wo hissa hata do." };
+}
+
+// ---------- WhatsApp share receipt ----------
+export function buildShareText(result, url = "https://sanad-ashy-zeta.vercel.app/") {
+  const lines = ["*SANAD — Source Hai Kya?*"];
+  for (const c of result.claims) {
+    lines.push(c.verdict === "confirm"
+      ? `✅ Source mila (${c.grade}): ${c.title || c.claim} — ${c.grade==='Quran' ? 'Quran '+c.ref : c.ref}`
+      : `✋ Confirm nahi (${c.grade}): ${c.claim}`);
+  }
+  lines.push(`Receipt: ${result.receiptHash.slice(0,16)}…`);
+  lines.push("Fatwa nahi, sirf saboot. Apna claim check karo: " + url);
+  return lines.join("\n");
+}
+
+// ---------- Input samjho: error states ----------
+export function validateInput(text) {
+  const t = String(text || "").trim();
+  if (!t) return { ok:false, code:"empty", msg:"Pehle kahani ya forward yahan paste karo, phir check dabao." };
+  if (t.length < 8) return { ok:false, code:"short", msg:"Ye bahut chhota hai. Poori baat likho — misal: 'Yunus machli ke pet me dua karte rahe'." };
+  if (t.length > 2000) return { ok:false, code:"long", msg:"Ye bahut lamba hai (2000 characters se zyada). Sirf wo hissa paste karo jiska source chahiye." };
+  if (/[\u0600-\u06FF\u0900-\u097F]/.test(t)) return { ok:false, code:"script", msg:"SANAD abhi Roman Hindi samajhta hai (jaise 'ye kahani sach hai kya'). Urdu/Hindi script wali baat ko Roman me likh kar bhejo." };
+  return { ok:true };
 }

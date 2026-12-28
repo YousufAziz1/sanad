@@ -1,6 +1,7 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-import { checkClaim, checkStory, checkAdab, decompose, sha256, TAU, CONFIRM_GRADES } from "../src/sanad.js";
+import { checkClaim, checkStory, checkAdab, decompose, sha256, TAU, CONFIRM_GRADES, preflightScript, buildShareText, validateInput, GRADE_INFO } from "../src/sanad.js";
+import { CORPUS } from "../src/corpus.js";
 import { fetchAyah } from "../src/alquran.js";
 
 // SHA-256 known vector
@@ -9,7 +10,7 @@ console.log("sha256 vector OK");
 
 // 50 labelled eval claims
 const cases = JSON.parse(readFileSync(new URL("../eval/cases.json", import.meta.url), "utf8"));
-assert.equal(cases.length, 50, "eval cases 50 hone chahiye");
+assert.ok(cases.length >= 50, "eval cases kam se kam 50");
 let pass = 0, falseConfirm = 0;
 for (const c of cases) {
   const r = checkClaim(c.claim);
@@ -20,7 +21,7 @@ for (const c of cases) {
     pass++;
   } catch (e) { console.error("FAIL", c.claim, "=>", r.verdict, r.grade, r.score); throw e; }
 }
-console.log(`eval ${pass}/50 pass, false-confirmation ${falseConfirm}/50`);
+console.log(`eval ${pass}/${cases.length} pass, false-confirmation ${falseConfirm}/${cases.length}`);
 
 // Invariant property test: random-ish claims par confirm => score>=TAU, grade Quran/Sahih, hash
 const words = ["yunus","machli","ilm","cheen","namaz","jannat","pakki","gufa","niyat","amal","wazifa","313","safar","manhoos","khajoor","maryam","forward","sawab","40","saal"];
@@ -56,4 +57,16 @@ const ok = await fetchAyah("18:9", async () => ({ ok:true, json: async () => ({ 
 assert.equal(ok.ok, true); assert.equal(ok.surah, "Al-Kahf");
 console.log("alquran integration + offline fallback OK");
 
+// Corpus integrity: unique ids, valid grades, confirm entries ke paas ref
+assert.equal(new Set(CORPUS.map(e=>e.id)).size, CORPUS.length);
+for (const e of CORPUS) { assert.ok(GRADE_INFO[e.grade], e.id); assert.ok(e.keywords.length>=2, e.id); if (CONFIRM_GRADES.has(e.grade)) assert.ok(e.ref && e.summary, e.id); }
+console.log(`corpus integrity OK (${CORPUS.length} entries)`);
+// Preflight + share + validation
+assert.equal(preflightScript("Yunus machli ke pet me andhera me dua karte rahe").decision, "PUBLISH");
+assert.equal(preflightScript("Ye message dus logo ko bhejo jannat pakki hai").decision, "HOLD");
+assert.ok(buildShareText(checkStory("Amal ka daromadar niyat par hai")).includes("Bukhari 1"));
+assert.equal(validateInput("").ok, false);
+assert.equal(validateInput("یہ کہانی سچ ہے").code, "script");
+assert.equal(validateInput("Yunus machli ke pet me dua").ok, true);
+console.log("preflight + share + validation OK");
 console.log("ALL TESTS PASS");

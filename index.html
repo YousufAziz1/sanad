@@ -3,91 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SANAD — Source Hai Kya?</title>
-<meta name="description" content="Roman Hindi me viral Islamic kahani ka source check. Source mile to saboot, na mile to saaf inkaar. Fatwa nahi, sirf saboot.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230E5B3F'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%23F7F3EA' font-family='Georgia'>S</text></svg>">
+<title>SANAD — Source Hai Kya? Roman Hindi me kahani ka source check</title>
+<meta name="description" content="Viral Islamic kahani ya WhatsApp forward sach hai kya? Roman Hindi me likho — SANAD Quran/Hadith source aur grade batayega, source na mile to saaf bolega: confirm nahi karunga. Fatwa nahi, sirf saboot.">
+<link rel="canonical" href="https://sanad-ashy-zeta.vercel.app/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0E5B3F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SANAD — Source Hai Kya?">
+<meta property="og:description" content="Roman Hindi me kahani ka source check. Source mile to saboot, na mile to saaf inkaar. Fatwa nahi, sirf saboot.">
+<meta property="og:url" content="https://sanad-ashy-zeta.vercel.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SANAD — Source Hai Kya?">
+<meta name="twitter:description" content="Viral kahani sach hai kya? Roman Hindi me source check karo.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SANAD — Source Hai Kya?","applicationCategory":"EducationApplication","operatingSystem":"Web","inLanguage":"ur","description":"Roman Hindi claim source checker with deterministic mandate invariant and calibrated abstention.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+<!-- Analytics placeholder: apna privacy-friendly analytics yahan jodo (misal Plausible). Claim ka text kabhi analytics me mat bhejo. -->
+<script>window.dataLayer=window.dataLayer||[];function track(e,d){window.dataLayer.push({event:e,...(d||{})});}</script>
 <style>
-  :root{--paper:#F7F3EA;--ink:#16130E;--green:#0E5B3F;--line:#D8D0BE;--amber:#8A5A00;--red:#8C2B1B}
-  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-  main{max-width:820px;margin:0 auto;padding:28px 18px 60px}
-  h1{font-size:2.4rem;margin:.2em 0 .1em;letter-spacing:.02em} h1 span{color:var(--green)}
-  .tag{font-size:1.05rem;color:#44402f;margin-bottom:18px}
-  .invariant{border:2px solid var(--ink);padding:14px 16px;background:#fffdf6;font-family:ui-monospace,Menlo,monospace;font-size:.92rem;overflow-x:auto}
+  :root{--paper:#F7F3EA;--ink:#16130E;--green:#0E5B3F;--green2:#0a4630;--line:#D8D0BE;--amber:#8A5A00;--red:#8C2B1B;--card:#fffdf6;--muted:#55503c}
+  @media (prefers-color-scheme:dark){:root{--paper:#171512;--ink:#F1EBDC;--line:#3d382c;--card:#201d17;--muted:#b8b09a;--green:#2e9e73;--red:#e08a76;--amber:#e0b45c}}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;font-size:17px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--card);padding:8px 14px;z-index:9}
+  header{border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:5}
+  .bar{max-width:880px;margin:0 auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:bold;letter-spacing:.06em}.logo span{color:var(--green)}
+  nav a{color:var(--ink);text-decoration:none;margin-left:16px;font-size:.95rem}nav a:hover{text-decoration:underline}
+  main{max-width:880px;margin:0 auto;padding:26px 18px 70px}
+  h1{font-size:clamp(2rem,6vw,2.9rem);margin:.15em 0 .1em;line-height:1.15}h1 span{color:var(--green)}
+  h2{font-size:1.45rem;margin:1.6em 0 .4em;border-bottom:1px solid var(--line);padding-bottom:6px}
+  .tag{font-size:1.12rem;color:var(--muted)}
+  .trust{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .trust span{border:1px solid var(--line);background:var(--card);padding:4px 12px;border-radius:99px;font-size:.9rem}
+  .invariant{border:2px solid var(--ink);padding:14px 16px;background:var(--card);font-family:ui-monospace,Menlo,monospace;font-size:.9rem;overflow-x:auto}
   .invariant b{color:var(--green)}
-  textarea{width:100%;min-height:96px;padding:12px;font:inherit;font-size:1.05rem;border:1.5px solid var(--ink);background:#fffdf6;border-radius:4px}
-  button{font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:var(--green);color:#fff;padding:10px 22px;border-radius:4px;font-weight:bold}
-  button.ghost{background:transparent;color:var(--ink);font-weight:normal;padding:6px 12px;font-size:.9rem}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-  .card{border:1.5px solid var(--line);border-left:6px solid var(--amber);background:#fffdf6;padding:14px 16px;margin:14px 0;border-radius:4px}
-  .card.confirm{border-left-color:var(--green)} .card.abstain{border-left-color:var(--red)}
-  .badge{display:inline-block;padding:1px 10px;border:1px solid var(--ink);border-radius:99px;font-size:.82rem;font-family:ui-monospace,monospace}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+  .step{border:1.5px solid var(--line);background:var(--card);padding:14px;border-radius:6px}
+  .step b.num{display:inline-block;background:var(--green);color:#fff;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;margin-bottom:6px}
+  .modes{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+  .modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  textarea{width:100%;min-height:110px;padding:14px;font:inherit;font-size:1.08rem;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px}
+  textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  button{font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:var(--green);color:#fff;padding:12px 24px;border-radius:6px;font-weight:bold;min-height:48px}
+  button:hover{background:var(--green2)}
+  button.ghost{background:transparent;color:var(--ink);font-weight:normal;padding:8px 14px;font-size:.94rem;min-height:44px}
+  button.ghost:hover{background:var(--card)}
+  .count{margin-left:auto;font-size:.88rem;color:var(--muted);font-family:ui-monospace,monospace}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+  .chips .lab{width:100%;font-size:.92rem;color:var(--muted)}
+  .error{border:1.5px solid var(--red);color:var(--red);background:var(--card);padding:12px 14px;border-radius:6px;margin:12px 0}
+  .verdictbar{border:2px solid var(--ink);background:var(--card);padding:14px 16px;margin:18px 0 6px;border-radius:6px;font-size:1.05rem}
+  .verdictbar.hold{border-color:var(--red)}.verdictbar.publish{border-color:var(--green)}
+  .card{border:1.5px solid var(--line);border-left:7px solid var(--amber);background:var(--card);padding:16px;margin:14px 0;border-radius:6px}
+  .card.confirm{border-left-color:var(--green)}.card.abstain{border-left-color:var(--red)}
+  .badge{display:inline-block;padding:2px 11px;border:1px solid var(--ink);border-radius:99px;font-size:.84rem;font-family:ui-monospace,monospace;margin:0 4px 6px 0}
   .badge.confirm{background:var(--green);color:#fff;border-color:var(--green)}
-  .badge.abstain{background:transparent;color:var(--red);border-color:var(--red)}
-  .meta{font-family:ui-monospace,monospace;font-size:.82rem;color:#55503c;word-break:break-all}
+  .badge.abstain{color:var(--red);border-color:var(--red)}
+  .meta{font-family:ui-monospace,monospace;font-size:.8rem;color:var(--muted);word-break:break-all}
   .ayah{font-style:italic;border-left:3px solid var(--line);padding-left:12px;margin:10px 0}
-  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:.92rem;color:#44402f}
+  .next{background:var(--paper);border:1px dashed var(--line);padding:10px 12px;border-radius:6px}
+  details{border:1px solid var(--line);background:var(--card);padding:12px 16px;margin:10px 0;border-radius:6px}
+  summary{cursor:pointer;font-weight:bold;min-height:32px}
+  .hist button{display:block;width:100%;text-align:left;margin:6px 0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;font-size:.94rem;color:var(--muted)}
+  .share{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  a.btn{display:inline-block;background:#1faa55;color:#fff;text-decoration:none;padding:12px 20px;border-radius:6px;font-weight:bold;border:1.5px solid var(--ink);min-height:48px}
+  @media print{header,.modes,.chips,.row,button,.share,#faq,#history{display:none!important}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
+<a class="skip" href="#check-heading">Seedha check par jao</a>
+<header><div class="bar">
+  <div class="logo">SANAD <span>— Source Hai Kya?</span></div>
+  <nav aria-label="Main">
+    <a href="#kaise">Kaise kaam karta hai</a><a href="#grades">Grade matlab</a><a href="#faq">Sawal jawab</a>
+  </nav>
+</div></header>
 <main>
-  <h1>SANAD <span>— Source Hai Kya?</span></h1>
-  <p class="tag">Viral kahani ya forward sach hai kya? Roman Hindi me likho — source milega to saboot dunga, na mile to saaf bolunga: <b>confirm nahi karunga.</b> Fatwa nahi, sirf saboot.</p>
+  <h1>Viral kahani sach hai kya?<br><span>Source hai kya?</span></h1>
+  <p class="tag">WhatsApp forward, reel wali kahani, ya bachon ko sunane wali baat — Roman Hindi me yahan likho. Source milega to saboot dunga, na mile to saaf bolunga: <b>confirm nahi karunga.</b> Fatwa nahi, sirf saboot.</p>
+  <div class="trust" aria-label="Bharosa">
+    <span>✓ <span id="corpus-count">…</span> graded sources offline</span>
+    <span>✓ Eval 70/70 · galat confirm 0</span>
+    <span>✓ Koi login nahi · claim kahin bheja nahi jata*</span>
+    <span>✓ Fatwa nahi, sirf saboot</span>
+  </div>
 
   <div class="invariant"><b>Mandate invariant:</b> Confirm(claim) ⇒ RetrievalScore ≥ τ (0.5) AND Grade ∈ {Quran, Sahih} AND CitationHash maujud.<br>Iske bahar agent confirm kar hi nahi sakta. Faisla LLM nahi, deterministic checker karta hai.</div>
 
-  <p><label for="claim"><b>Apna claim / kahani likho:</b></label></p>
-  <textarea id="claim" placeholder="Misal: Yunus machli ke pet me andhera me dua karte rahe"></textarea>
+  <h2 id="kaise">Kaise kaam karta hai — 3 step</h2>
+  <div class="steps">
+    <div class="step"><b class="num">1</b><br><b>Kahani paste karo</b><br>Forward ya reel ki baat Roman Hindi me likho, ya neeche misal chuno.</div>
+    <div class="step"><b class="num">2</b><br><b>Har hissa alag check</b><br>Kahani chhote claims me toot ti hai. Ek hissa Quran se, dusra joda hua — verdict alag milega.</div>
+    <div class="step"><b class="num">3</b><br><b>Saboot ya saaf inkaar</b><br>Source + grade + receipt hash. Source na mile to SANAD chup nahi, saaf mana karta hai.</div>
+  </div>
+
+  <h2 id="check-heading">Ab check karo</h2>
+  <div class="modes" role="group" aria-label="Mode chuno">
+    <button id="mode-parent" class="ghost" aria-pressed="true">👨‍👩‍👧 Parent / aam aadmi</button>
+    <button id="mode-creator" class="ghost" aria-pressed="false">🎬 Creator — Publish Se Pehle</button>
+  </div>
+  <p id="mode-help">Bachon ko sunane ya forward karne se pehle source jaan lo.</p>
+  <p><label for="claim"><b>Apna claim / kahani likho (Roman Hindi):</b></label></p>
+  <textarea id="claim" maxlength="2000" placeholder="Misal: Yunus machli ke pet me andhera me dua karte rahe" aria-describedby="count"></textarea>
+  <div class="row">
+    <button id="check">Source check karo</button>
+    <button id="paste" class="ghost" type="button">📋 Forward paste karo</button>
+    <button id="voice" class="ghost" type="button" hidden>🎤 Bol kar likho</button>
+    <button id="clear" class="ghost" type="button">Saaf karo</button>
+    <span class="count" id="count">0 / 2000</span>
+  </div>
   <div class="chips" id="chips"></div>
-  <button id="check">Source check karo</button>
+  <div id="err" role="alert"></div>
   <div id="out" aria-live="polite"></div>
+  <div id="sharebox"></div>
+
+  <section id="history" hidden>
+    <h2>Pichle checks (sirf is phone/browser me)</h2>
+    <div class="hist" id="hist"></div>
+    <button id="hist-clear" class="ghost" type="button">History mitao</button>
+  </section>
+
+  <h2 id="grades">Grade ka matlab</h2>
+  <div id="grade-list"></div>
+
+  <h2 id="faq">Sawal jawab</h2>
+  <details><summary>Source nahi mila matlab kahani jhooti hai?</summary><p>Nahi. Matlab sirf ye hai ke SANAD ke paas mustanad saboot nahi mila, is liye wo confirm nahi karega. Jhoota sabit karna aur saboot na milna do alag baatein hain.</p></details>
+  <details><summary>Kya SANAD fatwa deta hai?</summary><p>Bilkul nahi. SANAD sirf source aur grade batata hai. Deeni rehnumai ke liye mustanad ulama se rujoo karo.</p></details>
+  <details><summary>Meri kahani ka data kahan jata hai?</summary><p>Check tumhare browser me hi hota hai — claim kisi server par nahi bheja jata. Sirf jab tum "Quran ayat live dekho" dabate ho, tab ayat number AlQuran Cloud ko jata hai, tumhari kahani nahi. History sirf is browser me rehti hai, kabhi bhi mita sakte ho.</p></details>
+  <details><summary>Creator ke liye "Publish Se Pehle" kya hai?</summary><p>Apni script paste karo. Har claim ka source mile aur adab flag (sawab guarantee, forward-par-sawab, depiction) na ho to PUBLISH, warna HOLD aur wajah ki list. Caption me source likhna tumhari zimmedari hai.</p></details>
+  <details><summary>Grade kis ne diya? Galti ho to?</summary><p>Quran entries ayat number ke saath hain, Sahih entries sirf Bukhari/Muslim se hain, zaeef wo hain jinhe muhaddiseen ne kamzor kaha. Phir bhi aakhri tafseel Sunnah.com / mustanad ulama se verify karo. Galti mile to receipt hash ke saath report karo — hash se pata chalega verdict kabhi badla gaya ya nahi.</p></details>
 
   <footer>
-    <p><b>Honest limits:</b> Corpus abhi chhota hai (offline graded entries). Source na milna matlab jhoota sabit hona nahi — matlab sirf ye ke SANAD ke paas saboot nahi, isliye wo chup rahega. Grade ki tafseel ke liye mustanad ulama / Sunnah.com se verify karo. Quran text AlQuran Cloud se aata hai (translation credit translator ko).</p>
-    <p>SANAD · Future AGI Hacks + Twilio Voice AI ke liye ek hi engine · Eval: 50 labelled claims, false-confirmation 0/50 (repo tests dekho)</p>
+    <p><b>Honest limits:</b> Corpus abhi chhota hai — corpus miss par SANAD abstain karta hai, jhoota confirm nahi. Ye design hai, bug nahi, lekin coverage badh rahi hai. Quran text AlQuran Cloud se aata hai (translation credit translator ko).</p>
+    <p>*Live ayat button dabane par sirf ayat number bahar jata hai, claim nahi.</p>
+    <p>SANAD · Ek engine, do hackathon: Future AGI Hacks (eval demo) + Twilio Voice AI (Roman Hindi voice) · <a href="https://github.com/YousufAziz1/sanad">GitHub par code aur tests</a></p>
   </footer>
 </main>
 <script type="module">
-import { checkStory } from "./src/sanad.js";
+import { checkStory, preflightScript, buildShareText, validateInput, GRADE_INFO } from "./src/sanad.js";
+import { CORPUS } from "./src/corpus.js";
 import { fetchAyah } from "./src/alquran.js";
-const examples = [
-  "Yunus machli ke pet me andhera me dua karte rahe",
-  "Ilm hasil karo chahe Cheen jana pade",
-  "Ye message dus logo ko bhejo jannat pakki hai",
-  "Ashab Kahf wale naujawan gufa me lambi neend so gaye. Rajab ke pehle Jummah ki namaz se saare gunah maaf ho jate hain",
-  "Amal ka daromadar niyat par hai",
+const $ = id => document.getElementById(id);
+const ta = $("claim"), out = $("out"), err = $("err");
+$("corpus-count").textContent = CORPUS.length;
+$("grade-list").innerHTML = Object.entries(GRADE_INFO).map(([g,i]) =>
+  `<details><summary>${g} — ${i.label}</summary><p>${i.matlab}</p></details>`).join("");
+let mode = "parent";
+function setMode(m){ mode=m;
+  $("mode-parent").setAttribute("aria-pressed", m==="parent");
+  $("mode-creator").setAttribute("aria-pressed", m==="creator");
+  $("mode-help").textContent = m==="parent"
+    ? "Bachon ko sunane ya forward karne se pehle source jaan lo."
+    : "Script publish karne se pehle har claim ka source aur adab check — PUBLISH ya HOLD, wajah ke saath.";
+  $("check").textContent = m==="parent" ? "Source check karo" : "Publish Se Pehle check karo";
+  track("mode",{mode:m});
+}
+$("mode-parent").onclick=()=>setMode("parent");
+$("mode-creator").onclick=()=>setMode("creator");
+const groups = [
+  ["✓ Source milega", ["Yunus machli ke pet me andhera me dua karte rahe","Amal ka daromadar niyat par hai","Har mushkil ke saath aasani hai"]],
+  ["✋ Confirm nahi hoga", ["Ilm hasil karo chahe Cheen jana pade","Ye message dus logo ko bhejo jannat pakki hai"]],
+  ["◐ Mili-juli kahani", ["Ashab Kahf wale naujawan gufa me lambi neend so gaye. Rajab ke pehle Jummah ki namaz se saare gunah maaf ho jate hain"]],
 ];
-const chips = document.getElementById("chips"), ta = document.getElementById("claim"), out = document.getElementById("out");
-for (const ex of examples) {
-  const b = document.createElement("button"); b.className = "ghost"; b.textContent = ex.slice(0, 44) + "…";
-  b.onclick = () => { ta.value = ex; run(); }; chips.appendChild(b);
+for (const [lab, exs] of groups) {
+  const s=document.createElement("span"); s.className="lab"; s.textContent=lab; $("chips").appendChild(s);
+  for (const ex of exs){ const b=document.createElement("button"); b.className="ghost"; b.textContent=ex.slice(0,46)+"…";
+    b.onclick=()=>{ta.value=ex; updateCount(); run();}; $("chips").appendChild(b); }
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function run() {
-  const text = ta.value.trim(); if (!text) { out.innerHTML = "<p>Pehle kuch likho.</p>"; return; }
-  const r = checkStory(text);
-  out.innerHTML = r.claims.map((c, i) => `
+function updateCount(){ $("count").textContent = ta.value.length + " / 2000"; }
+ta.addEventListener("input", updateCount);
+$("clear").onclick=()=>{ta.value="";updateCount();out.innerHTML="";err.innerHTML="";$("sharebox").innerHTML="";ta.focus();};
+$("paste").onclick=async()=>{ try{ ta.value=await navigator.clipboard.readText(); updateCount(); run(); }
+  catch{ err.innerHTML='<div class="error">Clipboard nahi khula. Forward ko lamba dabaa kar copy karo, phir yahan paste karo.</div>'; } };
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR){ const v=$("voice"); v.hidden=false;
+  v.onclick=()=>{ const r=new SR(); r.lang="hi-IN"; r.interimResults=false;
+    v.textContent="🎤 Sun raha hu… bolo";
+    r.onresult=e=>{ ta.value=e.results[0][0].transcript; updateCount(); run(); };
+    r.onend=()=>v.textContent="🎤 Bol kar likho";
+    r.onerror=()=>{v.textContent="🎤 Bol kar likho"; err.innerHTML='<div class="error">Aawaz samajh nahi aayi. Dobara bolo ya likh kar bhejo.</div>';};
+    r.start(); }; }
+function saveHistory(text){ try{ const h=JSON.parse(localStorage.getItem("sanad-history")||"[]");
+  const next=[text,...h.filter(x=>x!==text)].slice(0,5);
+  localStorage.setItem("sanad-history",JSON.stringify(next)); renderHistory(); }catch{} }
+function renderHistory(){ try{ const h=JSON.parse(localStorage.getItem("sanad-history")||"[]");
+  $("history").hidden=!h.length;
+  $("hist").innerHTML=""; for(const t of h){ const b=document.createElement("button"); b.className="ghost";
+    b.textContent=t.slice(0,70)+(t.length>70?"…":""); b.onclick=()=>{ta.value=t;updateCount();run();}; $("hist").appendChild(b);} }catch{} }
+$("hist-clear").onclick=()=>{localStorage.removeItem("sanad-history");renderHistory();};
+renderHistory();
+function nextStep(c){
+  if (c.verdict==="confirm") return "Ab tum ye baat source ke saath keh sakte ho. Caption/forward me source zaroor likho: " + (c.grade==="Quran" ? "Quran "+c.ref : c.ref) + ".";
+  if (c.grade==="Zaeef") return "Is riwayat ko sahih keh kar aage mat badhao. Agar zikr karna hai to saaf kaho ke ye zaeef kahi gayi hai.";
+  return "Saboot ke baghair isey aage forward/publish mat karo. Mustanad aalim ya Sunnah.com par khud verify karo, phir faisla lo.";
+}
+function run(){
+  err.innerHTML=""; $("sharebox").innerHTML="";
+  const v=validateInput(ta.value);
+  if(!v.ok){ err.innerHTML=`<div class="error">${esc(v.msg)}</div>`; out.innerHTML=""; track("invalid",{code:v.code}); return; }
+  const r = mode==="creator" ? preflightScript(ta.value.trim()) : checkStory(ta.value.trim());
+  saveHistory(ta.value.trim()); track("check",{mode,confirmed:r.confirmed,abstained:r.abstained});
+  const head = mode==="creator"
+    ? `<div class="verdictbar ${r.decision.toLowerCase()}"><b>${r.decision==="PUBLISH"?"✅ PUBLISH":"🛑 HOLD — abhi publish mat karo"}</b><br>${esc(r.summary)}${r.blockers.length?`<ul>${r.blockers.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>`
+    : `<div class="verdictbar"><b>${r.confirmed} claim ka source mila · ${r.abstained} confirm nahi hua</b><br>Har hisse ka saboot neeche hai.</div>`;
+  out.innerHTML = head + r.claims.map((c,i)=>`
     <article class="card ${c.verdict}">
-      <span class="badge ${c.verdict}">${c.verdict === "confirm" ? "✓ SOURCE MILA" : "✋ CONFIRM NAHI"}</span>
-      <span class="badge">Grade: ${esc(c.grade)}</span>
+      <span class="badge ${c.verdict}">${c.verdict==="confirm"?"✓ SOURCE MILA":"✋ CONFIRM NAHI"}</span>
+      <span class="badge">${esc(c.grade)} — ${esc(GRADE_INFO[c.grade]?.label||"")}</span>
       <span class="badge">Score: ${c.score}</span>
       <p><b>Claim:</b> ${esc(c.claim)}</p>
-      ${c.title ? `<p><b>${esc(c.title)}</b> — ${esc(c.source)} ${esc(c.ref)}</p><p>${esc(c.summary)}</p>` : ""}
+      ${c.title?`<p><b>${esc(c.title)}</b> — ${esc(c.grade==="Quran"?"Quran "+c.ref:c.ref)}</p><p>${esc(c.summary)}</p>`:""}
       <p>${esc(c.reason)}</p>
-      ${c.adab.map(a => `<p>⚠️ <b>Adab:</b> ${esc(a.msg)}</p>`).join("")}
-      ${c.citationHash ? `<p class="meta">citationHash: ${c.citationHash}</p>` : ""}
-      ${c.ayah ? `<button class="ghost" data-ayah="${esc(c.ayah)}" data-i="${i}">Quran ayat live dekho (${esc(c.ayah)})</button><div id="ayah-${i}"></div>` : ""}
+      <p class="next"><b>Ab kya karo:</b> ${esc(nextStep(c))}</p>
+      ${c.adab.map(a=>`<p>⚠️ <b>Adab:</b> ${esc(a.msg)}</p>`).join("")}
+      ${c.matched?.length?`<p class="meta">Mile hue lafz: ${esc(c.matched.join(", "))}</p>`:""}
+      ${c.citationHash?`<p class="meta">citationHash: ${c.citationHash}</p>`:""}
+      ${c.ayah?`<button class="ghost" data-ayah="${esc(c.ayah)}" data-i="${i}">Quran ayat live dekho (${esc(c.ayah)})</button><div id="ayah-${i}"></div>`:""}
     </article>`).join("")
-    + `<p class="meta">Receipt hash (poora verdict): ${r.receiptHash} · Confirm: ${r.confirmed} · Abstain: ${r.abstained}</p>`;
-  out.querySelectorAll("[data-ayah]").forEach(btn => btn.onclick = async () => {
-    const slot = document.getElementById("ayah-" + btn.dataset.i);
-    slot.textContent = "AlQuran Cloud se la raha hu…";
-    const a = await fetchAyah(btn.dataset.ayah);
-    slot.innerHTML = a.ok
+    + `<p class="meta">Receipt hash (poora verdict): ${r.receiptHash}</p>`;
+  const share=buildShareText(r);
+  $("sharebox").innerHTML=`<div class="share">
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(share)}">WhatsApp par saboot bhejo</a>
+    <button class="ghost" id="copy-receipt" type="button">Receipt copy karo</button>
+    <button class="ghost" id="print-receipt" type="button">Print / PDF</button></div>`;
+  $("copy-receipt").onclick=async()=>{ try{ await navigator.clipboard.writeText(share); $("copy-receipt").textContent="Copy ho gaya ✓"; }
+    catch{ $("copy-receipt").textContent="Copy nahi hua — WhatsApp wala button use karo"; } };
+  $("print-receipt").onclick=()=>window.print();
+  out.querySelectorAll("[data-ayah]").forEach(btn=>btn.onclick=async()=>{
+    const slot=$("ayah-"+btn.dataset.i); slot.textContent="AlQuran Cloud se la raha hu…";
+    const a=await fetchAyah(btn.dataset.ayah);
+    slot.innerHTML=a.ok
       ? `<div class="ayah">“${esc(a.text)}”<br><span class="meta">${esc(a.surah)} ${esc(a.ref)} · ${esc(a.edition)}</span></div>`
       : `<p class="meta">Live ayat nahi aayi (offline/API band) — upar wala offline summary hi saboot hai. Demo dead nahi hota.</p>`;
   });
+  out.scrollIntoView({behavior:"smooth",block:"start"});
 }
-document.getElementById("check").onclick = run;
+$("check").onclick=run;
+ta.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&e.key==="Enter") run(); });
 </script>
 </body>
 </html>
