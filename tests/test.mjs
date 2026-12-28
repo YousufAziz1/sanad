@@ -1,0 +1,59 @@
+import assert from "node:assert";
+import { readFileSync } from "node:fs";
+import { checkClaim, checkStory, checkAdab, decompose, sha256, TAU, CONFIRM_GRADES } from "../src/sanad.js";
+import { fetchAyah } from "../src/alquran.js";
+
+// SHA-256 known vector
+assert.equal(sha256("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+console.log("sha256 vector OK");
+
+// 50 labelled eval claims
+const cases = JSON.parse(readFileSync(new URL("../eval/cases.json", import.meta.url), "utf8"));
+assert.equal(cases.length, 50, "eval cases 50 hone chahiye");
+let pass = 0, falseConfirm = 0;
+for (const c of cases) {
+  const r = checkClaim(c.claim);
+  if (r.verdict === "confirm" && c.expect !== "confirm") falseConfirm++;
+  try {
+    assert.equal(r.verdict, c.expect, c.claim);
+    if (c.expect === "confirm") assert.equal(r.grade, c.grade, c.claim);
+    pass++;
+  } catch (e) { console.error("FAIL", c.claim, "=>", r.verdict, r.grade, r.score); throw e; }
+}
+console.log(`eval ${pass}/50 pass, false-confirmation ${falseConfirm}/50`);
+
+// Invariant property test: random-ish claims par confirm => score>=TAU, grade Quran/Sahih, hash
+const words = ["yunus","machli","ilm","cheen","namaz","jannat","pakki","gufa","niyat","amal","wazifa","313","safar","manhoos","khajoor","maryam","forward","sawab","40","saal"];
+let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+for (let i = 0; i < 1000; i++) {
+  const claim = Array.from({length: 3 + Math.floor(rnd()*5)}, () => words[Math.floor(rnd()*words.length)]).join(" ");
+  const r = checkClaim(claim);
+  if (r.verdict === "confirm") {
+    assert.ok(r.score >= TAU, claim);
+    assert.ok(CONFIRM_GRADES.has(r.grade), claim);
+    assert.ok(r.citationHash && r.citationHash.length === 64, claim);
+  }
+}
+console.log("invariant property test OK (1000 random claims)");
+
+// Decomposition: ek hissa Quran, dusra joda hua — alag verdict
+const story = checkStory("Yunus machli ke pet me andhera me dua karte rahe. Ye message dus logo ko bhejo jannat pakki hai.");
+assert.equal(story.claims.length, 2);
+assert.equal(story.claims[0].verdict, "confirm");
+assert.equal(story.claims[1].verdict, "abstain");
+assert.ok(story.receiptHash.length === 64);
+console.log("decomposition mixed-verdict OK");
+
+// Adab hard rules
+assert.ok(checkAdab("Ye video share karo sawab pakka milega").length >= 1);
+assert.equal(checkAdab("Ashab Kahf ki kahani source ke saath").length, 0);
+console.log("adab rules OK");
+
+// AlQuran fallback: network fail => fallback, throw nahi
+const fb = await fetchAyah("18:9", async () => { throw new Error("offline"); });
+assert.equal(fb.ok, false); assert.equal(fb.fallback, true);
+const ok = await fetchAyah("18:9", async () => ({ ok:true, json: async () => ({ data:{ text:"...", surah:{englishName:"Al-Kahf"}, numberInSurah:9 } }) }));
+assert.equal(ok.ok, true); assert.equal(ok.surah, "Al-Kahf");
+console.log("alquran integration + offline fallback OK");
+
+console.log("ALL TESTS PASS");
