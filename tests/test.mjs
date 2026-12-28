@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
-import { checkClaim, checkStory, checkAdab, decompose, sha256, TAU, CONFIRM_GRADES, preflightScript, buildShareText, validateInput, GRADE_INFO } from "../src/sanad.js";
+import { checkClaim, checkStory, checkAdab, decompose, sha256, TAU, CONFIRM_GRADES, preflightScript, buildShareText, validateInput, GRADE_INFO, isNonClaim } from "../src/sanad.js";
 import { CORPUS } from "../src/corpus.js";
 import { fetchAyah } from "../src/alquran.js";
 
@@ -69,4 +69,11 @@ assert.equal(validateInput("").ok, false);
 assert.equal(validateInput("یہ کہانی سچ ہے").code, "script");
 assert.equal(validateInput("Yunus machli ke pet me dua").ok, true);
 console.log("preflight + share + validation OK");
+
+// Abraha / As-hab al-Fil regression: Quran core confirm, Seerah tafseel abstain, hook skip
+const abraha = checkStory("Abrahah apni badi fauj aur jangi haathi ke saath Khana-e-Ka'bah girane nikla tha. Usne Abdul-Muttalib ke do sau oont pakad liye. Abdul-Muttalib ne jawab diya, main in oonton ka maalik hoon, aur is Ghar ka apna ek Rab hai, Wahi iski hifazat karega! Part 2 ek ghante mein yahin aayega!");
+assert.equal(abraha.confirmed, 1); assert.equal(abraha.claims[0].grade, "Quran"); assert.equal(abraha.claims[0].ref, "105:1-5");
+assert.equal(abraha.abstained, 2); assert.ok(abraha.claims.slice(1).every(c => c.grade === "Seerah" && c.verdict === "abstain"));
+assert.equal(abraha.skipped.length, 1); assert.ok(isNonClaim("Part 2 ek ghante me aayega"));
+console.log("abraha seerah-grade + hook-skip OK");
 console.log("ALL TESTS PASS");

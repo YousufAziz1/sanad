@@ -90,7 +90,7 @@
   <p class="tag">WhatsApp forward, reel wali kahani, ya bachon ko sunane wali baat — Roman Hindi me yahan likho. Source milega to saboot dunga, na mile to saaf bolunga: <b>confirm nahi karunga.</b> Fatwa nahi, sirf saboot.</p>
   <div class="trust" aria-label="Bharosa">
     <span>✓ <span id="corpus-count">…</span> graded sources offline</span>
-    <span>✓ Eval 70/70 · galat confirm 0</span>
+    <span>✓ Eval 96/96 · galat confirm 0</span>
     <span>✓ Koi login nahi · claim kahin bheja nahi jata*</span>
     <span>✓ Fatwa nahi, sirf saboot</span>
   </div>
@@ -103,6 +103,11 @@
     <div class="step"><b class="num">2</b><br><b>Har hissa alag check</b><br>Kahani chhote claims me toot ti hai. Ek hissa Quran se, dusra joda hua — verdict alag milega.</div>
     <div class="step"><b class="num">3</b><br><b>Saboot ya saaf inkaar</b><br>Source + grade + receipt hash. Source na mile to SANAD chup nahi, saaf mana karta hai.</div>
   </div>
+
+  <h2 id="data">Verify kaise hota hai? Data kahan se aata hai?</h2>
+  <p><b>Data internet se live nahi aata.</b> Site ke andar ek graded list hai (<span id="corpus-count-2">…</span> entries: <span id="corpus-breakdown">…</span>). Har entry me kahani ka khulasa, uska source (misal Quran 18:9 ya Bukhari 1), grade, aur Roman Hindi keywords hain. Poori list code me khuli hai — <a href="https://github.com/YousufAziz1/sanad/blob/main/src/corpus.js">GitHub par khud dekho</a>.</p>
+  <p><b>Verify aise hota hai:</b> tumhari kahani chhote claims me toot ti hai, har claim ke lafz list ke keywords se match hote hain. Score 0.5 ya zyada ho <i>aur</i> grade Quran ya Sahih ho, tabhi confirm — warna SANAD mana kar deta hai. Faisla koi AI/LLM nahi karta, ye fixed rule (upar wala mandate invariant) karta hai, isliye galat confirm ka rasta band hai. List me jo kahani nahi hai, us par jawab hoga: source nahi mila — ye kamzori chhupai nahi gayi, yahi wajah hai ke coverage badhana asli kaam hai.</p>
+  <p>Sirf ek cheez bahar se aati hai: "Quran ayat live dekho" dabane par ayat ka text AlQuran Cloud se aata hai. Tumhari kahani kahin nahi bheji jati.</p>
 
   <h2 id="check-heading">Ab check karo</h2>
   <div class="modes" role="group" aria-label="Mode chuno">
@@ -153,6 +158,9 @@ import { fetchAyah } from "./src/alquran.js";
 const $ = id => document.getElementById(id);
 const ta = $("claim"), out = $("out"), err = $("err");
 $("corpus-count").textContent = CORPUS.length;
+$("corpus-count-2").textContent = CORPUS.length;
+$("corpus-breakdown").textContent = Object.entries(CORPUS.reduce((m,e)=>(m[e.grade]=(m[e.grade]||0)+1,m),{}))
+  .map(([g,n])=>`${g} ${n}`).join(" · ");
 $("grade-list").innerHTML = Object.entries(GRADE_INFO).map(([g,i]) =>
   `<details><summary>${g} — ${i.label}</summary><p>${i.matlab}</p></details>`).join("");
 let mode = "parent";
@@ -170,7 +178,7 @@ $("mode-creator").onclick=()=>setMode("creator");
 const groups = [
   ["✓ Source milega", ["Yunus machli ke pet me andhera me dua karte rahe","Amal ka daromadar niyat par hai","Har mushkil ke saath aasani hai"]],
   ["✋ Confirm nahi hoga", ["Ilm hasil karo chahe Cheen jana pade","Ye message dus logo ko bhejo jannat pakki hai"]],
-  ["◐ Mili-juli kahani", ["Ashab Kahf wale naujawan gufa me lambi neend so gaye. Rajab ke pehle Jummah ki namaz se saare gunah maaf ho jate hain"]],
+  ["◐ Mili-juli kahani", ["Abrahah jangi haathi ke saath Khana e Ka bah girane nikla tha. Usne Abdul Muttalib ke do sau oont pakad liye. Part 2 ek ghante me aayega","Ashab Kahf wale naujawan gufa me lambi neend so gaye. Rajab ke pehle Jummah ki namaz se saare gunah maaf ho jate hain"]],
 ];
 for (const [lab, exs] of groups) {
   const s=document.createElement("span"); s.className="lab"; s.textContent=lab; $("chips").appendChild(s);
@@ -203,6 +211,7 @@ renderHistory();
 function nextStep(c){
   if (c.verdict==="confirm") return "Ab tum ye baat source ke saath keh sakte ho. Caption/forward me source zaroor likho: " + (c.grade==="Quran" ? "Quran "+c.ref : c.ref) + ".";
   if (c.grade==="Zaeef") return "Is riwayat ko sahih keh kar aage mat badhao. Agar zikr karna hai to saaf kaho ke ye zaeef kahi gayi hai.";
+  if (c.grade==="Seerah") return "Ye tafseel Seerah riwayat ke tor par bayan kar sakte ho — caption me saaf likho 'Seerah riwayat ke mutabiq', Quran ka hawala mat do.";
   return "Saboot ke baghair isey aage forward/publish mat karo. Mustanad aalim ya Sunnah.com par khud verify karo, phir faisla lo.";
 }
 function run(){
@@ -213,7 +222,7 @@ function run(){
   saveHistory(ta.value.trim()); track("check",{mode,confirmed:r.confirmed,abstained:r.abstained});
   const head = mode==="creator"
     ? `<div class="verdictbar ${r.decision.toLowerCase()}"><b>${r.decision==="PUBLISH"?"✅ PUBLISH":"🛑 HOLD — abhi publish mat karo"}</b><br>${esc(r.summary)}${r.blockers.length?`<ul>${r.blockers.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}</div>`
-    : `<div class="verdictbar"><b>${r.confirmed} claim ka source mila · ${r.abstained} confirm nahi hua</b><br>Har hisse ka saboot neeche hai.</div>`;
+    : `<div class="verdictbar"><b>${r.confirmed} claim ka source mila · ${r.abstained} confirm nahi hua</b>${r.skipped?.length?` · ${r.skipped.length} hook (Part 2 waghera) chhod diya, wo dawa nahi hai`:""}<br>Har hisse ka saboot neeche hai.</div>`;
   out.innerHTML = head + r.claims.map((c,i)=>`
     <article class="card ${c.verdict}">
       <span class="badge ${c.verdict}">${c.verdict==="confirm"?"✓ SOURCE MILA":"✋ CONFIRM NAHI"}</span>

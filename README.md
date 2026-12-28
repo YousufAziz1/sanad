@@ -15,7 +15,7 @@ Confirm(claim)  ⇒  RetrievalScore ≥ τ (0.5)  AND  Grade ∈ {Quran, Sahih} 
 - **Claim decomposition:** Kahani chhote claims me toot ti hai, har hissa alag source se judta hai. Ek hissa Quran se, dusra joda hua — verdict alag-alag.
 - **Detail guard:** Claim ka number (40 saal, 7 naujawan, 27 Ramadan) source entry se match na kare to asal waqia hone par bhi tafseel confirm nahi hoti.
 - **Citation hash-chain:** Har verdict ke saath SHA-256 citation hash + poore verdict ka receipt hash. Baad me verdict badlo to hash match nahi hoga.
-- **Calibrated abstention:** 70 labelled claims (`eval/cases.json`) — **70/70 pass, false-confirmation 0/70**. "Not found ≠ fabricated" — ye honesty hi brand hai.
+- **Calibrated abstention:** 96 labelled claims (`eval/cases.json`) — **96/96 pass, false-confirmation 0/96**. "Not found ≠ fabricated" — ye honesty hi brand hai.
 - **Adab hard rules:** Sawab/jannat guarantee, forward-par-sawab, prophet depiction — deterministic block/flag (creator "Publish Se Pehle" preflight).
 
 ## Kyun ye copy karna mushkil hai
@@ -47,7 +47,7 @@ Future AGI tracing (optional): `.env.example` dekho, `FI_API_KEY` apne console s
 
 ## Honest limitations
 
-- Corpus abhi chhota hai (40 graded entries) — corpus miss par SANAD abstain karta hai, jhoota confirm nahi. Ye design hai, bug nahi, lekin coverage badhani padegi.
+- Corpus abhi chhota hai (64 graded entries: Quran / Sahih / Seerah / Zaeef / NoSource — Seerah tafseel Quran/Sahih keh kar confirm nahi hoti, sirf label ke saath bayan hoti hai) — corpus miss par SANAD abstain karta hai, jhoota confirm nahi. Ye design hai, bug nahi, lekin coverage badhani padegi.
 - Keyword retrieval paraphrase miss kar sakta hai; LLM sirf samjhane ke liye baad me judega, faisla hamesha deterministic checker ka rahega.
 - Grade ki aakhri tafseel ke liye mustanad ulama / Sunnah.com se verify karo. SANAD fatwa nahi deta.
 - Validation gate abhi baaki hai: asli audience se 30+ doubtful claims aur creators se paid preflight — demand sabit hue bina scale ka dawa nahi.

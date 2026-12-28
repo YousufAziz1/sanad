@@ -67,22 +67,37 @@ export function decompose(text) {
 // score = min(1, matchedWeight / 3); phrase keyword = 1.5, single token = 1.
 // Ek akela generic lafz (score 0.33) kabhi confirm nahi kar sakta — TAU=0.5.
 export function scoreEntry(claimNorm, entry) {
-  let weight = 0; const matched = [];
+  let weight = 0; const matched = []; const seen = new Set();
+  const padded = " " + claimNorm + " ";
   for (const kw of entry.keywords) {
     const k = normalize(kw);
-    if (k && claimNorm.includes(k)) { weight += k.includes(" ") ? 1.5 : 1; matched.push(kw); }
+    if (!k || seen.has(k)) continue; seen.add(k);
+    if (padded.includes(" " + k + " ")) { weight += k.includes(" ") ? 1.5 : 1; matched.push(kw); }
   }
   return { score: Math.min(1, weight / 3), matched };
 }
 
-const NUM_WORDS = { /* ek/do aam lafz hain, number nahi ginte */ teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10, gyarah:11, sau:100, hazaar:1000, hazar:1000 };
+const NUM_WORDS = { /* ek/do aam lafz hain, number nahi ginte — lekin "do sau" = 200 */ teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10, gyarah:11, sau:100, hazaar:1000, hazar:1000 };
+const MULTIPLIERS = { do:2, teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10 };
 export function claimNumbers(claimNorm) {
-  const nums = [];
-  for (const t of claimNorm.split(" ")) {
+  const nums = []; const toks = claimNorm.split(" ");
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i], next = toks[i + 1];
+    if (MULTIPLIERS[t] !== undefined && (next === "sau" || next === "hazaar" || next === "hazar")) {
+      nums.push(MULTIPLIERS[t] * NUM_WORDS[next]); i++; continue;
+    }
     if (/^\d+$/.test(t)) nums.push(parseInt(t, 10));
     else if (NUM_WORDS[t] !== undefined) nums.push(NUM_WORDS[t]);
   }
   return nums;
+}
+
+// ---------- Non-claim hook (Part 2 / subscribe / next video) ----------
+// Ye jumle dawa nahi, video ka hook hain — inpar source verdict dena hi galat hai.
+export function isNonClaim(text) {
+  const t = normalize(text);
+  return /\bpart\s*\d+\b/.test(t)
+    || /(agla part|next part|dusra part|part do|ek ghante me|kal aayega|jald aayega|video aayega|subscribe|follow karo|comment karo|like karo|share karo channel|aisa kya hua jisne|phir kya hua aage)/.test(t);
 }
 
 // ---------- Adab hard rules (creator preflight) ----------
@@ -127,6 +142,8 @@ export function checkClaim(claim, corpus = CORPUS) {
       title:best.entry.title, summary:best.entry.summary, citationHash,
       reason: best.entry.grade === "Zaeef"
         ? "Ye riwayat zaeef kahi gayi hai — sahih keh kar confirm nahi karunga."
+        : best.entry.grade === "Seerah"
+        ? "Ye tafseel Seerah ki riwayat me aati hai, Quran ya Sahih hadith me is lafz ke saath nahi — is liye SANAD isey Quran/Sahih keh kar confirm nahi karega. Caption me saaf likho: 'Seerah riwayat ke mutabiq'."
         : "Is dawe ka mustanad source nahi mila — confirm nahi karunga." };
   }
   // Invariant gate: yahan tak sirf score>=TAU, grade Quran/Sahih, hash maujud.
@@ -136,9 +153,11 @@ export function checkClaim(claim, corpus = CORPUS) {
 }
 
 export function checkStory(text, corpus = CORPUS) {
-  const claims = decompose(text).map(c => checkClaim(c, corpus));
+  const parts = decompose(text);
+  const skipped = parts.filter(isNonClaim);
+  const claims = parts.filter(p => !isNonClaim(p)).map(c => checkClaim(c, corpus));
   const receiptHash = sha256(claims.map(c => `${c.verdict}|${c.grade}|${c.citationHash || "none"}`).join("::"));
-  return { claims, receiptHash,
+  return { claims, skipped, receiptHash,
     confirmed: claims.filter(c => c.verdict === "confirm").length,
     abstained: claims.filter(c => c.verdict === "abstain").length };
 }
@@ -148,6 +167,7 @@ export const GRADE_INFO = {
   Quran: { label:"Quran me hai", matlab:"Ye baat Quran ki ayat se sabit hai. Ayat number diya gaya hai, khud khol kar padh sakte ho." },
   Sahih: { label:"Sahih hadith", matlab:"Ye riwayat Sahih al-Bukhari ya Sahih Muslim me hai — sabse mustanad hadith kitabein." },
   Zaeef: { label:"Zaeef riwayat", matlab:"Muhaddiseen ne is riwayat ko kamzor kaha hai. Is liye SANAD isey sahih keh kar confirm nahi karta." },
+  Seerah: { label:"Seerah riwayat", matlab:"Ye tafseel Seerah ki kitabon/riwayaton me aati hai, lekin Quran ya Sahih al-Bukhari/Muslim me is lafz ke saath sabit nahi. SANAD isey jhoota nahi kehta — sirf Quran/Sahih keh kar confirm nahi karta. Kehna hai to saaf kaho: 'Seerah riwayat ke mutabiq'." },
   NoSource: { label:"Source nahi mila", matlab:"Is dawe ka mustanad source SANAD ko nahi mila. Iska matlab ye nahi ke baat pakka jhooti hai — matlab sirf ye ke saboot ke baghair confirm karna galat hoga." },
 };
 
@@ -156,7 +176,7 @@ export function preflightScript(text, corpus = CORPUS) {
   const r = checkStory(text, corpus);
   const adabFlags = r.claims.flatMap(c => c.adab);
   const blockers = [];
-  for (const c of r.claims) if (c.verdict !== "confirm") blockers.push(`Source confirm nahi: "${c.claim.slice(0,80)}" (${c.grade})`);
+  for (const c of r.claims) if (c.verdict !== "confirm") blockers.push(c.grade === "Seerah" ? `Seerah tafseel hai — caption/script me saaf likho "Seerah riwayat ke mutabiq", Quran ka hawala mat do: "${c.claim.slice(0,80)}"` : `Source confirm nahi: "${c.claim.slice(0,80)}" (${c.grade})`);
   for (const a of adabFlags) blockers.push(`Adab: ${a.msg}`);
   const decision = blockers.length === 0 ? "PUBLISH" : "HOLD";
   return { decision, blockers, ...r,
