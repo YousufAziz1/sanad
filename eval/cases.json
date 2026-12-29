@@ -476,5 +476,226 @@
   "claim": "Hamza sayyid ush shuhada hain hadith me hai",
   "expect": "abstain",
   "grade": "Zaeef"
+ },
+ {
+  "claim": "Sau qatl karne wale ko Allah ne tauba par maaf kar diya, wo nek basti se ek baalisht qareeb nikla",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Ninyanve qatl ke baad raahib ko qatl karke sau poore kar diye",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Gufa teen aadmi pathar gufa band ho gaya, maa baap ko doodh pehle pilane ki dua se pathar hata",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Kodhi ganja andha, farishta imtihan kodhi lene aaya, andha shukr guzar raha",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Billi bandh di, billi bhuki mar gayi, aurat ko azaab hua",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Pyasa kutta ko moze me paani kutta pilaya to gunah maaf ho gaye",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Juraij ki maa ne pukara, bachcha bola juraij begunah hai",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Ashab ukhdud khandaq ki aag me iman walon ko azaab diya gaya",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Musa ke kapde patthar par asa mara musa, patthar kapde lekar bhaga",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Sau qatl wale ne 40 saal tak qatl kiye the",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Gufa teen aadmi saat din gufa me band rahe",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Shab e meraj me masjid haram se masjid aqsa tak safar hua",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Isra miraj ki raat masjid aqsa ka safar hua",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Miraj me namaz farz hui, pachaas namazein paanch reh gayin",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Buraq par sawar hokar sidratul muntaha tak gaye",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Hijrat me ghaar e saur me chhupe, gham na karo allah hamare saath hai",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Thawr ki ghaar me saathi ko gham na karo farmaya",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Pehli wahi iqra bismi rabbik thi",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Ghaar e hira wahi aayi, padho apne rab ke naam se",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Khadija ne tasalli di aur waraqa bin nawfal ke paas le gayin",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Hajra zamzam ke liye safa marwah daudi, zamzam ka chashma phoota",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Paani ki talash hajra daudin, ismail ke paas paani nikal aaya",
+  "expect": "confirm",
+  "grade": "Sahih"
+ },
+ {
+  "claim": "Hudhud khabar laya, malika bilqis ka khat aaya",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Bilqis ka takht palak jhapakte hazir hua, sheeshe ka farsh paani samjha",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Talut ki fauj ka nahar ka imtihan talut ne liya",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Dawood ne jalut ko qatl kiya, jalut mara gaya",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Karun ka khazana tha, karun zameen me dhansa",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Qarun ka maal aur khazanon ki chabiyan qarun ke paas thi",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Luqman ki naseehat: shirk na karna luqman ne bete ko kaha",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Luqman bete namaz ki naseehat, awaaz past rakho luqman ne kaha",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Adam ki tauba qubool hui, rabbana zalamna dua ki",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Adam ko kalimaat sikhaye gaye, adam ne tauba ki",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Zakariya ki dua par yahya ki khushkhabri mili",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Budhape me beta zakariya ko mila, teen din ishare zakariya ne baat ki",
+  "expect": "confirm",
+  "grade": "Quran"
+ },
+ {
+  "claim": "Ghaar ke munh jaala makdi ka jaala ghaar par tha",
+  "expect": "abstain",
+  "grade": "Zaeef"
+ },
+ {
+  "claim": "Shab e miraj ka safar 40 din chala tha",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Miraj me 70 namazein farz hui thi, buraq par sawar the",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Ghaar e thawr me 7 din chhupe rahe",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Pehli wahi me 30 ayat nazil hui thi",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Khadija ne tasalli di, us waqt unki umar 65 saal thi",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Hajra zamzam ke liye safa marwah ke 100 chakkar lagaye",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Bilqis ke paas 1000 sipahi the, bilqis ka takht sona tha",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Jalut dus feet lamba tha, dawood jalut se lade",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Qarun ke khazane 500 oonton par ladte the, qarun ka khazana tha",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Luqman ki naseehat 100 saal tak bete ko di gayi",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Adam ki tauba se pehle 40 din rote rahe",
+  "expect": "abstain"
+ },
+ {
+  "claim": "Zakariya ki dua ke waqt umar sau saal thi, yahya ki khushkhabri mili",
+  "expect": "abstain"
  }
 ]

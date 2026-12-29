@@ -48,21 +48,21 @@ Every day, viral Islamic stories and WhatsApp forwards circulate in Roman Hindi,
 
 SANAD is a Roman Hindi claim-checking agent. It decomposes a story into small claims, retrieves graded sources (Quran / Sahih Bukhari-Muslim / Zaeef / not found) from an offline graded corpus plus the free AlQuran Cloud API, and shows the grade with a citation hash. If no reliable source is found, it says clearly: "Source nahi mila — main confirm nahi karunga." It gives evidence, never a fatwa, and "not found" is never presented as "fabricated".
 
-The decision is not made by an LLM. A deterministic mandate checker enforces the invariant: Confirm(claim) ⇒ RetrievalScore ≥ 0.5 AND Grade ∈ {Quran, Sahih} AND CitationHash exists. Outside this invariant, confirmation is impossible — proven by a 1,000-random-claim property test. A detail guard blocks confirmation when a claim's number (e.g. 40 years, 7 youths) does not match the source, and adab hard rules flag sawab/jannat guarantees and forward-for-reward messages. On 50 labelled eval claims SANAD scores 50/50 with 0 false confirmations.
+The decision is not made by an LLM. A deterministic mandate checker enforces the invariant: Confirm(claim) ⇒ RetrievalScore ≥ 0.5 AND Grade ∈ {Quran, Sahih} AND CitationHash exists. Outside this invariant, confirmation is impossible — proven by a 1,000-random-claim property test. A detail guard blocks confirmation when a claim's number (e.g. 40 years, 7 youths) does not match the source, and adab hard rules flag sawab/jannat guarantees and forward-for-reward messages. On 143 labelled eval claims SANAD scores 143/143 with 0 false confirmations.
 
 I built this from lived experience: my Islamic story reels (@hikayatehidayat) reached 400,000 views, and source-checking every story by hand is the bottleneck. Future: parents ₹149/month family plan, creators ₹299/month "Publish Se Pehle" preflight before posting a story.
 ```
 
 **Anti-hallucination paragraph (agar alag field ho):**
 ```
-SANAD cannot hallucinate a confirmation because the LLM never decides. Confirmation requires all three: retrieval score ≥ 0.5, grade Quran or Sahih, and a SHA-256 citation hash — enforced by a deterministic checker and a 1,000-case property test. Weak (zaeef) and unsourced viral claims are shown as such and never confirmed; detail mismatches force abstention. Eval: 50 labelled claims, 50/50 pass, false-confirmation 0/50. Future AGI tracing + faithfulness eval wiring is included (src/tracing.py) to observe every verdict against its source context.
+SANAD cannot hallucinate a confirmation because the LLM never decides. Confirmation requires all three: retrieval score ≥ 0.5, grade Quran or Sahih, and a SHA-256 citation hash — enforced by a deterministic checker and a 1,000-case property test. Weak (zaeef) and unsourced viral claims are shown as such and never confirmed; detail mismatches force abstention. Eval: 143 labelled claims, 143/143 pass, false-confirmation 0/143. Future AGI tracing + faithfulness eval wiring is included (src/tracing.py) to observe every verdict against its source context.
 ```
 
 **Setup steps (agar field ho):**
 ```
 git clone https://github.com/YousufAziz1/sanad
 cd sanad
-node tests/test.mjs   # 50 eval claims + invariant property test
+node tests/test.mjs   # 143 eval claims + invariant property test
 npx serve .           # Roman Hindi demo UI
 ```
 Live demo bina setup ke: https://sanad-ashy-zeta.vercel.app/
@@ -78,7 +78,7 @@ Pehle live site kholo, zoom 110%, notifications band. Har step par bolna hai (vo
 | 0:35–0:55 | Chip 2: "Ilm hasil karo chahe Cheen jana pade" | "Ye mashhoor baat zaeef hai — SANAD confirm nahi karta, grade saaf dikhata hai. Yahi wo jagah hai jahan normal AI jhoota confidence deta hai." |
 | 0:55–1:15 | Chip 3: "Ye message dus logo ko bhejo jannat pakki hai" | "Forward-par-jannat guarantee — adab rule ise flag karta hai. Sawab ka waada koi agent nahi kar sakta." |
 | 1:15–1:35 | Chip 4: mixed kahani (Ashab Kahf + Rajab namaz) | "Kahani do hisso me tootti hai — ek hissa Quran se confirm, joda hua hissa abstain. Poori kahani ko ek jhoota label nahi milta." |
-| 1:35–1:50 | Terminal: `node tests/test.mjs` chalao | "Proof: 50 labelled claims, 50/50 pass, false-confirmation zero. Aur 1,000 random claims par invariant test — confirm sirf tab, jab score, grade aur citation hash teeno hon." |
+| 1:35–1:50 | Terminal: `node tests/test.mjs` chalao | "Proof: 143 labelled claims, 143/143 pass, false-confirmation zero. Aur 1,000 random claims par invariant test — confirm sirf tab, jab score, grade aur citation hash teeno hon." |
 | 1:50–2:00 | Future AGI trace/eval screenshot dikhao | "Future AGI tracing se har verdict source ke against observe hota hai. SANAD — source hai kya? Nahi hai, to confirm nahi." |
 
 Video YouTube par **Unlisted ya Public** upload karo (Private mat karna — judge nahi dekh payega), title: `SANAD — Source Hai Kya? | Future AGI Hacks Demo`. Link form me paste karo.
@@ -102,7 +102,7 @@ Video YouTube par **Unlisted ya Public** upload karo (Private mat karna — judg
    ```
    "SANAD tracing ready" aana chahiye. Agar error aaye to screenshot bhejo (key crop karke), main fix karunga — khud guess mat karo.
 5. app.futureagi.com dashboard me project **sanad** kholo → trace dikhe to uska screenshot lo. Eval/faithfulness score dikhe to dusra screenshot.
-6. Agar live trace na bane: terminal me `node tests/test.mjs` ka output screenshot lo (50/50, false-confirmation 0/50) — ye eval evidence hai. Form me sach likho ki tracing wiring included hai; jo screenshot hai wahi lagao, bana hua trace claim mat karo.
+6. Agar live trace na bane: terminal me `node tests/test.mjs` ka output screenshot lo (143/143, false-confirmation 0/143) — ye eval evidence hai. Form me sach likho ki tracing wiring included hai; jo screenshot hai wahi lagao, bana hua trace claim mat karo.
 
 ## 5. Submit se pehle checklist
 

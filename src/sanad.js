@@ -3,7 +3,7 @@
 //   Confirm(claim) => score >= TAU AND grade in {Quran, Sahih} AND citationHash maujud
 // Warna abstention: "Source nahi mila / confirm nahi karunga" — ye haar nahi, product hai.
 // Fatwa kabhi nahi: SANAD sirf source aur grade batata hai.
-import { CORPUS } from "./corpus.js";
+import { CORPUS } from "./corpus.js?v=20261229-1";
 
 export const TAU = 0.5;
 export const CONFIRM_GRADES = new Set(["Quran", "Sahih"]);
@@ -74,7 +74,7 @@ export function scoreEntry(claimNorm, entry) {
     if (!k || seen.has(k)) continue; seen.add(k);
     if (padded.includes(" " + k + " ")) { weight += k.includes(" ") ? 1.5 : 1; matched.push(kw); }
   }
-  return { score: Math.min(1, weight / 3), matched };
+  return { score: Math.min(1, weight / 3), weight, matched };
 }
 
 const NUM_WORDS = { /* ek/do aam lafz hain, number nahi ginte — lekin "do sau" = 200 */ teen:3, chaar:4, char:4, paanch:5, panch:5, chhe:6, saat:7, aath:8, nau:9, dus:10, gyarah:11, sau:100, hazaar:1000, hazar:1000 };
@@ -97,7 +97,28 @@ export function claimNumbers(claimNorm) {
 export function isNonClaim(text) {
   const t = normalize(text);
   return /\bpart\s*\d+\b/.test(t)
-    || /(agla part|next part|dusra part|part do|ek ghante me|kal aayega|jald aayega|video aayega|subscribe|follow karo|comment karo|like karo|share karo channel|aisa kya hua jisne|phir kya hua aage)/.test(t);
+    || /(agla part|next part|dusra part|part do|ek ghante me|kal aayega|jald aayega|video aayega|subscribe|follow karo|comment karo|like karo|share karo channel|aisa kya hua jisne|phir kya hua aage)/.test(t)
+    // Audience sawal / CTA — dawa nahi, engagement hook hai
+    || /(comment mein batao|comment me batao|kya aapko lagta|aapko kya lagta|apni raay batao|aapki raay kya|batao comment)/.test(t)
+    // Production meta — video banane ka sawal, kahani ka claim nahi
+    || /((face|chehra|chehre|carecter|character).{0,30}(noor rakh|noor hona|noor rakho|dikhana|banana))/.test(t)
+    || /(noor rakhna h|thumbnail me|voice over kar|animation me dikha)/.test(t);
+}
+
+// Seekh / moral jumla — kahani se alag check hoga, source na mile to ye
+// "confirm nahi" wala dawa nahi, sirf seekh hai (blocker nahi banta).
+export function isLesson(text) {
+  const t = normalize(text);
+  return /^(yaad rakho|isse seekh|is kahani se seekh|sabaq ye|seekh ye|moral)/.test(t)
+    || /(is kahani se seekh|isse ye seekh|yaad rakho agar)/.test(t);
+}
+
+// Source citation jumla — "Bukhari Hadith number ..." kahani ka hissa nahi,
+// hawala hai; kahani match ho to usi source se confirm hoga.
+export function isCitation(text) {
+  const t = normalize(text);
+  return /(bukhari|muslim).{0,40}(hadith number|hadith no|mein hai|me hai)/.test(t)
+    || /(ye sachcha waqia hai|ye waqia sahih|source sahih|hawala sahih)/.test(t);
 }
 
 // ---------- Adab hard rules (creator preflight) ----------
@@ -121,7 +142,7 @@ export function checkClaim(claim, corpus = CORPUS) {
     if (!best || score > best.score) best = { entry, score, matched };
   }
   const adab = checkAdab(claim);
-  const base = { claim, score: best ? +best.score.toFixed(3) : 0, matched: best?.matched || [], adab };
+  const base = { claim, entryId: best?.entry.id || null, score: best ? +best.score.toFixed(3) : 0, matched: best?.matched || [], adab };
 
   // Detail guard: claim me number hai jo source entry me nahi — joda hua detail, abstain.
   const nums = claimNumbers(norm);
@@ -152,14 +173,82 @@ export function checkClaim(claim, corpus = CORPUS) {
     reason:`Source mil gaya: ${best.entry.source} ${best.entry.ref}. Ye fatwa nahi, sirf saboot hai.` };
 }
 
+// ---------- Story-level verdict ----------
+// Pehle poori kahani match karo. Strong match (5+ alag keywords, narration
+// ke 4+ jumle, dusre entry se saaf aage) ho to kahani ke jumle usi source
+// se judte hain — har jumla akela NoSource nahi hota. Hifazat: jo jumla
+// khud kisi dusre entry se strong match kare (joda hua claim), adab flag
+// rakhe, ya number detail mismatch kare, wo alag hi check hoga.
+const STORY_IDS = new Set(["ashab-kahf","yunus-machli","maryam-isa","musa-khidr","yusuf-sapna","ibrahim-aag","nuh-kashti","ayub-sabr","sulayman-cheenti","ashab-fil"]);
+function storyMatch(narrationText, corpus) {
+  const norm = normalize(narrationText);
+  const ranked = corpus
+    .filter(e => (e.story || STORY_IDS.has(e.id)) && CONFIRM_GRADES.has(e.grade))
+    .map(entry => ({ entry, ...scoreEntry(norm, entry) }))
+    .sort((a, b) => b.weight - a.weight);
+  const [top, second] = ranked;
+  if (!top || top.matched.length < 5 || top.weight < 6) return null;
+  if (second && top.weight < second.weight + 2) return null; // ambiguous
+  const STOP = new Set(["allah","aadmi","logon","kaha","gaya","phir","usne","uski","uske","mein","hain","tha","thi","the","kar","karke","sahih","bukhari","muslim","hadith","quran","surah","hazrat","farmaya","bayan","karta","karti","wala","wali","wale","apne","apni","yeh","woh","aur","nahi","bhi","se","ko","ka","ki","ke","me","par"]);
+  top.vocab = new Set(normalize([top.entry.title, top.entry.summary, ...top.entry.keywords].join(" "))
+    .split(" ").filter(t => t.length >= 4 && !STOP.has(t)));
+  top.keyVocab = new Set(normalize([top.entry.title, ...top.entry.keywords].join(" "))
+    .split(" ").filter(t => t.length >= 4 && !STOP.has(t)));
+  return top;
+}
+function inheritedClaim(claim, story, kind, matched) {
+  const e = story.entry;
+  return { claim, entryId: e.id, kind, inherited: true, verdict: "confirm", grade: e.grade,
+    source: e.source, ref: e.ref, title: e.title, summary: e.summary, ayah: e.ayah || null,
+    score: +story.score.toFixed(3), matched, adab: checkAdab(claim),
+    citationHash: sha256(`${e.id}|${e.source}|${e.ref}|${e.summary}`),
+    reason: kind === "citation"
+      ? `Hawala sahi hai: poori kahani ka source ${e.source} ${e.ref} hai.`
+      : `Ye jumla usi kahani ka hissa hai jiska source mil gaya: ${e.source} ${e.ref}. Fatwa nahi, sirf saboot.` };
+}
 export function checkStory(text, corpus = CORPUS) {
   const parts = decompose(text);
   const skipped = parts.filter(isNonClaim);
-  const claims = parts.filter(p => !isNonClaim(p)).map(c => checkClaim(c, corpus));
-  const receiptHash = sha256(claims.map(c => `${c.verdict}|${c.grade}|${c.citationHash || "none"}`).join("::"));
+  const rest = parts.filter(p => !isNonClaim(p));
+  const narration = rest.filter(p => !isLesson(p) && !isCitation(p));
+  const story = narration.length >= 4 ? storyMatch(narration.join(". "), corpus) : null;
+  const claims = rest.map(part => {
+    if (isLesson(part)) {
+      const own = checkClaim(part, corpus);
+      return own.verdict === "confirm" ? { ...own, kind: "lesson" }
+        : { ...own, kind: "lesson", verdict: "lesson", grade: "NoSource",
+            reason: "Ye kahani ki seekh hai, source ka dawa nahi — is liye is par confirm/abstain verdict nahi. Seekh ko apni baat keh kar bayan karo, hadith ka hawala mat do." };
+    }
+    if (isCitation(part) && story) return inheritedClaim(part, story, "citation", story.matched.slice(0, 4));
+    const own = checkClaim(part, corpus);
+    if (!story) return { ...own, kind: "claim" };
+    if (own.verdict === "confirm" && own.entryId === story.entry.id) return { ...own, kind: "narration" };
+    if (own.score >= TAU && own.entryId !== story.entry.id) return { ...own, kind: "claim" }; // joda hua alag claim
+    if (own.adab.length) return { ...own, kind: "claim" };
+    const nums = claimNumbers(normalize(part));
+    if (nums.some(n => !(story.entry.allowedNumbers || []).includes(n))) {
+      const e = story.entry;
+      return { ...own, kind: "claim", verdict: "abstain", grade: e.grade, source: e.source, ref: e.ref,
+        title: e.title, summary: e.summary, entryId: e.id,
+        citationHash: sha256(`${e.id}|${e.source}|${e.ref}|${e.summary}`),
+        reason: `Kahani ka source hai (${e.ref}), lekin is jumle ka number/detail (${nums.join(", ")}) source se match nahi karta — is tafseel ko confirm nahi karunga.` };
+    }
+    const sent = scoreEntry(normalize(part), story.entry);
+    const toks = normalize(part).split(" ").filter(Boolean);
+    // Kahani ke khulase/keywords ke lafz share kare to ye usi waqia ka jumla hai
+    // (exact phrase zaroori nahi: "raahib ko bhi qatl" bhi judta hai).
+    const shared = toks.filter(t => story.vocab.has(t));
+    if (sent.matched.length >= 1 || shared.length >= 2 || toks.some(t => story.keyVocab.has(t)) || toks.length <= 7)
+      return inheritedClaim(part, story, "narration", sent.matched.length ? sent.matched : shared.slice(0, 4));
+    return { ...own, kind: "claim" }; // lamba jumla, kahani se koi lafz match nahi — alag check
+  });
+  const receiptHash = sha256((story ? story.entry.id + "::" : "") + claims.map(c => `${c.verdict}|${c.grade}|${c.citationHash || "none"}`).join("::"));
   return { claims, skipped, receiptHash,
+    story: story ? { id: story.entry.id, title: story.entry.title, grade: story.entry.grade,
+      source: story.entry.source, ref: story.entry.ref, score: +story.score.toFixed(3), matched: story.matched } : null,
     confirmed: claims.filter(c => c.verdict === "confirm").length,
-    abstained: claims.filter(c => c.verdict === "abstain").length };
+    abstained: claims.filter(c => c.verdict === "abstain").length,
+    lessons: claims.filter(c => c.verdict === "lesson").length };
 }
 
 // ---------- Grade samjhao (parent-friendly) ----------
@@ -176,7 +265,7 @@ export function preflightScript(text, corpus = CORPUS) {
   const r = checkStory(text, corpus);
   const adabFlags = r.claims.flatMap(c => c.adab);
   const blockers = [];
-  for (const c of r.claims) if (c.verdict !== "confirm") blockers.push(c.grade === "Seerah" ? `Seerah tafseel hai — caption/script me saaf likho "Seerah riwayat ke mutabiq", Quran ka hawala mat do: "${c.claim.slice(0,80)}"` : `Source confirm nahi: "${c.claim.slice(0,80)}" (${c.grade})`);
+  for (const c of r.claims) if (c.verdict === "abstain") blockers.push(c.grade === "Seerah" ? `Seerah tafseel hai — caption/script me saaf likho "Seerah riwayat ke mutabiq", Quran ka hawala mat do: "${c.claim.slice(0,80)}"` : `Source confirm nahi: "${c.claim.slice(0,80)}" (${c.grade})`);
   for (const a of adabFlags) blockers.push(`Adab: ${a.msg}`);
   const decision = blockers.length === 0 ? "PUBLISH" : "HOLD";
   return { decision, blockers, ...r,
@@ -188,7 +277,8 @@ export function preflightScript(text, corpus = CORPUS) {
 // ---------- WhatsApp share receipt ----------
 export function buildShareText(result, url = "https://sanad-ashy-zeta.vercel.app/") {
   const lines = ["*SANAD — Source Hai Kya?*"];
-  for (const c of result.claims) {
+  if (result.story) lines.push(`✅ Kahani ka source mila (${result.story.grade}): ${result.story.title} — ${result.story.grade === "Quran" ? "Quran " + result.story.ref : result.story.ref} (${result.confirmed} jumle usi waqia ke)`);
+  for (const c of result.claims.filter(c => !c.inherited && c.verdict !== "lesson")) {
     lines.push(c.verdict === "confirm"
       ? `✅ Source mila (${c.grade}): ${c.title || c.claim} — ${c.grade==='Quran' ? 'Quran '+c.ref : c.ref}`
       : `✋ Confirm nahi (${c.grade}): ${c.claim}`);
