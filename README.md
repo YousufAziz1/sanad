@@ -79,3 +79,18 @@ Parents ₹149/month family plan, creators ₹299/month "Publish Se Pehle" prefl
 | Mobile | 390px width, chips + check button bina scroll ke | `docs/screenshots/mobile.png` |
 
 Screenshot lene ka tareeka: live site kholo, misal chip dabao, phir screenshot lo. Koi key/secret screen par kabhi nahi aana chahiye.
+
+## Omega agent (Future AGI — Track 01: Best agent for a real job)
+
+SANAD engine Omega tool hai (`omega/workflow.mjs`): input → `sanad_check` tool (deterministic checker, LLM faisla nahi karta) → reporter agent → output.
+
+```bash
+npm install
+node omega/run.mjs "Ek aadmi ne sau qatl kiye the..."   # free, echo model, no API key
+node omega/run.mjs --resume                              # interrupt ke baad wahi task pura
+node --test omega/workflow.test.mjs                      # 2 tests: PUBLISH + HOLD/abstain
+```
+
+- Judge beech me roke to checkpoint (`omega/.checkpoint.json`) se `--resume` wahi task deterministic receipt ke saath pura karta hai.
+- Real model: `SANAD_MODEL=openai:gpt-4o-mini` + provider key env me (key kabhi repo/chat me nahi). Default echo model bilkul free hai.
+- Anti-hallucination: confirm sirf invariant se hota hai (score ≥ 0.5 AND grade ∈ {Quran, Sahih} AND citationHash); source na mile to agent abstain karta hai, kahani nahi banata. Eval 143/143, false-confirmation 0.

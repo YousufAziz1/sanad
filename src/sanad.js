@@ -3,7 +3,7 @@
 //   Confirm(claim) => score >= TAU AND grade in {Quran, Sahih} AND citationHash maujud
 // Warna abstention: "Source nahi mila / confirm nahi karunga" — ye haar nahi, product hai.
 // Fatwa kabhi nahi: SANAD sirf source aur grade batata hai.
-import { CORPUS } from "./corpus.js?v=20261229-1";
+import { CORPUS } from "./corpus.js?v=20261230-1";
 
 export const TAU = 0.5;
 export const CONFIRM_GRADES = new Set(["Quran", "Sahih"]);
@@ -45,7 +45,9 @@ export function sha256(ascii) {
 }
 
 // ---------- Roman Hindi normalization ----------
-const SYN = { niyyat:"niyat", pakizgi:"safai", ayub:"ayyub", qabr:"qabar", hadees:"hadith", riwayt:"riwayat" };
+const SYN = { niyyat:"niyat", pakizgi:"safai", ayub:"ayyub", qabr:"qabar", hadees:"hadith", riwayt:"riwayat",
+  rahib:"raahib", raahibon:"raahib", chhodo:"chhod", chhodkar:"chhod", chhoddo:"chhod", balisht:"baalisht",
+  farishton:"farishte", farishta:"farishte", qatal:"qatl", katal:"qatl", toba:"tauba", taubah:"tauba" };
 export function normalize(text) {
   return String(text || "").toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
@@ -182,14 +184,26 @@ export function checkClaim(claim, corpus = CORPUS) {
 const STORY_IDS = new Set(["ashab-kahf","yunus-machli","maryam-isa","musa-khidr","yusuf-sapna","ibrahim-aag","nuh-kashti","ayub-sabr","sulayman-cheenti","ashab-fil"]);
 function storyMatch(narrationText, corpus) {
   const norm = normalize(narrationText);
+  const STOP = new Set(["allah","aadmi","logon","kaha","gaya","phir","usne","uski","uske","mein","hain","tha","thi","the","kar","karke","sahih","bukhari","muslim","hadith","quran","surah","hazrat","farmaya","bayan","karta","karti","wala","wali","wale","apne","apni","yeh","woh","aur","nahi","bhi","se","ko","ka","ki","ke","me","par"]);
+  const toks = new Set(norm.split(" ").filter(Boolean));
   const ranked = corpus
     .filter(e => (e.story || STORY_IDS.has(e.id)) && CONFIRM_GRADES.has(e.grade))
-    .map(entry => ({ entry, ...scoreEntry(norm, entry) }))
-    .sort((a, b) => b.weight - a.weight);
+    .map(entry => {
+      const s = scoreEntry(norm, entry);
+      // Natural bayan me exact phrase aksar toot jata hai ("buri basti chhodo",
+      // "baalisht zyada qareeb") — is liye keywords ke distinctive lafz bhi gino.
+      const kwToks = new Set(entry.keywords.flatMap(k => normalize(k).split(" "))
+        .filter(t => t.length >= 4 && !STOP.has(t)));
+      const tokenHits = [...kwToks].filter(t => toks.has(t)).length;
+      return { entry, ...s, tokenHits, combined: s.weight + 0.25 * tokenHits };
+    })
+    .sort((a, b) => b.combined - a.combined);
   const [top, second] = ranked;
-  if (!top || top.matched.length < 5 || top.weight < 6) return null;
-  if (second && top.weight < second.weight + 2) return null; // ambiguous
-  const STOP = new Set(["allah","aadmi","logon","kaha","gaya","phir","usne","uski","uske","mein","hain","tha","thi","the","kar","karke","sahih","bukhari","muslim","hadith","quran","surah","hazrat","farmaya","bayan","karta","karti","wala","wali","wale","apne","apni","yeh","woh","aur","nahi","bhi","se","ko","ka","ki","ke","me","par"]);
+  if (!top) return null;
+  const strongPhrase = top.matched.length >= 5 && top.weight >= 6;
+  const strongTokens = top.matched.length >= 3 && top.weight >= 4.5 && top.tokenHits >= 8;
+  if (!strongPhrase && !strongTokens) return null;
+  if (second && top.combined < second.combined + 2) return null; // ambiguous
   top.vocab = new Set(normalize([top.entry.title, top.entry.summary, ...top.entry.keywords].join(" "))
     .split(" ").filter(t => t.length >= 4 && !STOP.has(t)));
   top.keyVocab = new Set(normalize([top.entry.title, ...top.entry.keywords].join(" "))

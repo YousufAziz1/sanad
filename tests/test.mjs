@@ -88,6 +88,13 @@ assert.ok(sauQatl.claims.every(c => c.verdict !== "confirm" || (c.score >= TAU &
 assert.equal(preflightScript(sauQatl.claims.map(c=>c.claim).join(". ")).decision, "PUBLISH");
 console.log(`story-level sau-qatl OK (${sauQatl.confirmed} confirm, 0 abstain, seekh alag, 3 hook skip)`);
 
+// Regression (30 Dec): natural reel-script alfaaz — exact phrase tootne par bhi
+// story match hona chahiye. Pehle ye 3/12 confirm deta tha.
+const reelScript = checkStory(`Ek aadmi ne sau qatl kiye the. Phir bhi Allah ne use maaf kar diya. Pehle usne ek rahib se poochha, kya meri tauba qubool ho sakti hai? Rahib ne kaha, nahi. Gusse me usne rahib ko bhi maar diya, ye sauwa qatl tha. Phir ek aalim ne kaha, tauba ka darwaza band nahi hai. Apni buri basti chhodo, nek logo ki basti ki taraf chalo. Wo nikal pada. Magar aadhe raaste me maut aa gayi. Rehmat ke farishte aur azaab ke farishte behes karne lage. Allah ne hukm diya, zameen naapo. Wo nek basti se sirf ek baalisht zyada qareeb nikla, aur use maaf kar diya gaya.`);
+assert.equal(reelScript.story?.id, "sau-qatl-tauba");
+assert.equal(reelScript.abstained, 0, `reel script abstained ${reelScript.abstained}`);
+console.log(`story-level reel-script alfaaz OK (${reelScript.confirmed} confirm, 0 abstain)`);
+
 // Joda hua alag claim story ke saath confirm nahi hota; number detail bhi block
 const mixedStory = checkStory(sauQatl.claims.map(c=>c.claim).join(". ") + ". Rajab ke pehle Jummah ki namaz se saare gunah maaf ho jate hain. Usne 40 saal tak sau qatl kiye the.");
 assert.equal(mixedStory.claims.at(-2).verdict, "abstain");

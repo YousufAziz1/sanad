@@ -1,2 +1,4 @@
-.env
 node_modules/
+omega/.checkpoint.json
+.omega/
+.env
